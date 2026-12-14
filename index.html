@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>初一Ｂ語文功作業情況</title>
+
+  <!-- iPhone PWA 全螢幕與原生 App 體驗設定 -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="初一Ｂ語文功作業情況" />
+  <meta name="theme-color" content="#F2F2F7" />
+
+  <!-- Web App Manifest (Data URI) -->
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E5%88%9D%E4%B8%80%EF%BC%A2%E8%AA%9E%E6%96%87%E5%8A%9F%E4%BD%9C%E6%A5%AD%E6%83%85%E6%B3%81%22%2C%22short_name%22%3A%22%E5%88%9D%E4%B8%80%EF%BC%A2%E8%AA%9E%E6%96%87%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F2F2F7%22%2C%22theme_color%22%3A%22%23F2F2F7%22%7D" />
+
+  <!-- 初一Ｂ語文專屬 SVG App 圖示 (朱紅書卷徽章，供加入 iPhone 主畫面使用) -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23E11D48'/%3E%3Cstop offset='100%25' stop-color='%239F1239'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Crect x='22' y='22' width='136' height='136' rx='26' fill='none' stroke='%23FFFFFF' stroke-opacity='0.35' stroke-width='3'/%3E%3Ctext x='90' y='88' font-family='PingFang TC, Noto Sans TC, sans-serif' font-size='44' font-weight='bold' fill='%23FFFFFF' text-anchor='middle'%3E初一Ｂ%3C/text%3E%3Ctext x='90' y='136' font-family='PingFang TC, Noto Sans TC, sans-serif' font-size='40' font-weight='bold' fill='%23FDE68A' text-anchor='middle'%3E語文%3C/text%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            iosBg: '#F2F2F7',
+            iosCard: '#FFFFFF',
+            iosBlue: '#007AFF',
+            iosRed: '#FF3B30',
+            iosGreen: '#34C759',
+            iosOrange: '#FF9500',
+            iosGray: '#8E8E93'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 隱藏橫向捲軸但保持滑動流暢 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* 防止 iOS 點擊閃爍與長按選取文字 */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    input, textarea, select {
+      user-select: auto;
+    }
+    /* 支援 iPhone 瀏海與底部 Home Indicator 安全區域 */
+    .safe-top {
+      padding-top: max(env(safe-area-inset-top), 12px);
+    }
+    .safe-bottom {
+      padding-bottom: max(env(safe-area-inset-bottom), 12px);
+    }
+    /* 卡片點擊微縮回饋 */
+    .tap-scale:active {
+      transform: scale(0.96);
+    }
+  </style>
+</head>
+<body class="bg-iosBg text-gray-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- 頂部固定導航列 -->
+  <header class="sticky top-0 z-30 bg-iosBg/90 backdrop-blur-md border-b border-gray-200/80 safe-top">
+    <div class="max-w-xl mx-auto px-4 pb-2.5">
+      <!-- 標題與功能按鈕 -->
+      <div class="flex items-center justify-between mb-2.5">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-rose-600 text-white font-bold text-lg shadow-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-rose-600 text-white font-bold text-lg shadow-sm shrink-0">
+            文
+          </span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight text-gray-900 truncate">初一Ｂ語文功作業情況</h1>
+            </div>
+            <p class="text-[11px] text-iosGray mt-0.5 truncate" id="headerSubtitle">點擊循環：已交 → 欠交 → 需重做</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- iPhone 加到主畫面說明按鈕 -->
+          <button onclick="openModal('pwaGuideModal')" class="p-2 rounded-full bg-white text-rose-600 shadow-sm border border-gray-200/60 tap-scale" aria-label="加到主畫面教學" title="加到 iPhone 主畫面">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+          </button>
+          <!-- 設定與名單管理按鈕 -->
+          <button onclick="openSettingsModal()" class="p-2 rounded-full bg-white text-gray-700 shadow-sm border border-gray-200/60 tap-scale" aria-label="設定與名單管理" title="班級名單與備份">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 僅在「今日登記」分頁顯示日期與自訂功課項目區塊 -->
+      <div id="recordControls" class="space-y-2">
+        <!-- 日期切換條 -->
+        <div class="flex items-center justify-between bg-white rounded-[14px] p-1.5 shadow-xs border border-gray-200/60">
+          <button onclick="changeDate(-1)" class="w-10 h-9 flex items-center justify-center rounded-xl text-rose-600 hover:bg-rose-50 active:bg-rose-100 font-bold text-lg tap-scale" aria-label="前一天">
+            ‹
+          </button>
+          <div class="flex items-center gap-2">
+            <input type="date" id="datePicker" onchange="onDateInput(this.value)" class="text-sm font-bold text-gray-800 bg-transparent border-none focus:outline-none text-center cursor-pointer" />
+            <span id="dateBadge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">今天</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <button id="todayBtn" onclick="goToday()" class="hidden px-2.5 py-1 text-xs font-semibold rounded-lg bg-gray-100 text-gray-700 tap-scale">回今天</button>
+            <button onclick="changeDate(1)" class="w-10 h-9 flex items-center justify-center rounded-xl text-rose-600 hover:bg-rose-50 active:bg-rose-100 font-bold text-lg tap-scale" aria-label="後一天">
+              ›
+            </button>
+          </div>
+        </div>
+
+        <!-- 自訂功課項目輸入列與自己填寫的列表（選填，不填預設「中文功課」） -->
+        <div class="bg-white rounded-[14px] p-2.5 shadow-xs border border-gray-200/60 space-y-2">
+          <!-- 顯眼的「正在登記項目」狀態橫幅 -->
+          <div id="activeTaskBanner" class="flex items-center justify-between px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200/80 transition-colors">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-2 h-2 rounded-full bg-rose-600 animate-pulse shrink-0"></span>
+              <span class="text-[11px] font-bold text-rose-700 shrink-0">正在登記：</span>
+              <span id="activeTaskBannerTitle" class="text-xs sm:text-sm font-extrabold text-rose-900 truncate">語文功課</span>
+            </div>
+            <span id="activeTaskItemCountBadge" class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-rose-700 border border-rose-200 shadow-2xs">
+              本項 0 人異常
+            </span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <input type="text" id="newTaskInput" onkeydown="if(event.key==='Enter') addCustomTaskItem()" placeholder="輸入第2、3樣功課名稱（如：默書改正）" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-iosBg text-xs font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-rose-500" />
+            <button onclick="addCustomTaskItem()" class="shrink-0 px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold shadow-2xs active:bg-rose-700 tap-scale">
+              + 新增並切換
+            </button>
+          </div>
+
+          <!-- 使用者自己填寫的功課膠囊列表（自動換行顯示全部，並標示各樣功課異常人數） -->
+          <div id="customTaskTagsContainer" class="flex flex-wrap items-center gap-1.5">
+            <!-- 由 JS 動態渲染 -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區塊 -->
+  <main class="flex-1 max-w-xl w-full mx-auto px-4 pt-3 pb-36">
+
+    <!-- ==================== 分頁一：今日登記 ==================== -->
+    <section id="tab-record" class="space-y-3">
+      <!-- 提示狀態列 -->
+      <div class="flex items-center justify-between text-xs text-gray-500 px-1 gap-2">
+        <span class="truncate">點擊循環：<strong class="text-iosGreen">已交</strong> → <strong class="text-iosRed">欠交</strong> → <strong class="text-amber-600">需重做</strong></span>
+        <button onclick="markAllSubmittedForToday()" class="shrink-0 text-rose-600 font-semibold active:opacity-60">清空本項異常</button>
+      </div>
+
+      <!-- 學生網格 (大按鈕，適合單手拇指點擊) -->
+      <div id="studentGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2">
+        <!-- 由 JS 動態生成學生卡片 -->
+      </div>
+    </section>
+
+    <!-- ==================== 分頁二：待追收清單 ==================== -->
+    <section id="tab-pending" class="hidden space-y-3.5">
+      <!-- 頂部統計與分組切換 -->
+      <div class="bg-white rounded-[14px] p-3.5 shadow-xs border border-gray-200/60 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-xs text-iosGray font-medium">語文科尚待處理作業</p>
+            <p class="text-xl font-bold text-gray-900 mt-0.5">
+              <span class="text-iosRed">欠交 <span id="totalPendingMissingCount">0</span></span>
+              <span class="text-gray-300 mx-1.5">·</span>
+              <span class="text-amber-600">需重做 <span id="totalPendingRedoCount">0</span></span>
+            </p>
+          </div>
+          <div class="flex bg-iosBg p-1 rounded-xl text-xs font-semibold">
+            <button id="groupByStudentBtn" onclick="setPendingGroup('student')" class="px-3 py-1.5 rounded-lg bg-white text-gray-900 shadow-2xs transition">按學生</button>
+            <button id="groupByDateBtn" onclick="setPendingGroup('date')" class="px-3 py-1.5 rounded-lg text-gray-500 transition">按日期</button>
+          </div>
+        </div>
+
+        <!-- 類型快速篩選膠囊 -->
+        <div class="grid grid-cols-3 gap-1.5 bg-iosBg p-1 rounded-xl text-xs font-semibold">
+          <button id="pendingFilter-all" onclick="setPendingFilter('all')" class="py-1.5 rounded-lg bg-white text-gray-900 shadow-2xs transition">全部 (0)</button>
+          <button id="pendingFilter-missing" onclick="setPendingFilter('missing')" class="py-1.5 rounded-lg text-gray-500 transition">僅欠交 (0)</button>
+          <button id="pendingFilter-redo" onclick="setPendingFilter('redo')" class="py-1.5 rounded-lg text-gray-500 transition">僅需重做 (0)</button>
+        </div>
+      </div>
+
+      <!-- 一鍵複製全部未補交/重做名單 -->
+      <button onclick="copyAllPending()" id="copyAllPendingBtn" class="w-full py-3 px-4 rounded-[14px] bg-white border border-gray-200/80 shadow-xs text-rose-600 font-semibold text-sm flex items-center justify-center gap-2 tap-scale">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+        </svg>
+        複製全部待追收總名單
+      </button>
+
+      <!-- 待追收列表容器 -->
+      <div id="pendingListContainer" class="space-y-3">
+        <!-- 由 JS 動態生成 -->
+      </div>
+    </section>
+
+    <!-- ==================== 分頁三：異常排行榜 / 統計 ==================== -->
+    <section id="tab-stats" class="hidden space-y-4">
+      <!-- 時間篩選器 -->
+      <div class="bg-white rounded-[14px] p-3 shadow-xs border border-gray-200/60 space-y-2.5">
+        <div class="grid grid-cols-4 gap-1.5 bg-iosBg p-1 rounded-xl text-xs font-semibold">
+          <button onclick="setStatsRange('week')" id="range-week" class="py-1.5 rounded-lg bg-white text-gray-900 shadow-2xs">本週</button>
+          <button onclick="setStatsRange('month')" id="range-month" class="py-1.5 rounded-lg text-gray-500">本月</button>
+          <button onclick="setStatsRange('all')" id="range-all" class="py-1.5 rounded-lg text-gray-500">全部紀錄</button>
+          <button onclick="setStatsRange('custom')" id="range-custom" class="py-1.5 rounded-lg text-gray-500">自訂區間</button>
+        </div>
+
+        <!-- 自訂日期區間輸入框 -->
+        <div id="customDateRangeBox" class="hidden grid grid-cols-2 gap-2 pt-1">
+          <div>
+            <label class="block text-[11px] text-gray-500 mb-0.5">開始日期</label>
+            <input type="date" id="statsStartDate" onchange="renderStats()" class="w-full text-xs font-semibold bg-iosBg rounded-xl px-2.5 py-2 border-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-gray-500 mb-0.5">結束日期</label>
+            <input type="date" id="statsEndDate" onchange="renderStats()" class="w-full text-xs font-semibold bg-iosBg rounded-xl px-2.5 py-2 border-none" />
+          </div>
+        </div>
+
+        <!-- 排序／異常類型切換 -->
+        <div class="grid grid-cols-3 gap-1.5 bg-iosBg p-1 rounded-xl text-xs font-semibold">
+          <button onclick="setStatsMode('all')" id="statsMode-all" class="py-1.5 rounded-lg bg-white text-gray-900 shadow-2xs">全部異常</button>
+          <button onclick="setStatsMode('missing')" id="statsMode-missing" class="py-1.5 rounded-lg text-gray-500">欠交最多</button>
+          <button onclick="setStatsMode('redo')" id="statsMode-redo" class="py-1.5 rounded-lg text-gray-500">重做最多</button>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-gray-500 pt-0.5 px-1">
+          <span id="statsRangeLabel">統計範圍：本週</span>
+          <span>共 <strong id="statsTotalIncidents" class="text-gray-900">0</strong> 人次（欠 <span id="statsMissingTotal" class="text-iosRed font-bold">0</span> · 重 <span id="statsRedoTotal" class="text-amber-600 font-bold">0</span>）</span>
+        </div>
+      </div>
+
+      <!-- 排行榜列表 -->
+      <div id="rankingListContainer" class="space-y-2.5">
+        <!-- 由 JS 動態生成 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 「今日登記」專用的底部浮動操作列 (顯示今日欠交與需重做人數 + 一鍵複製) -->
+  <div id="recordFloatingBar" class="fixed bottom-[72px] left-0 right-0 z-20 px-4 pb-2 pointer-events-none">
+    <div class="max-w-xl mx-auto bg-gray-900/95 backdrop-blur-md text-white rounded-[16px] p-3 shadow-lg flex items-center justify-between gap-2 pointer-events-auto">
+      <div class="pl-1 min-w-0">
+        <div class="text-[11px] text-gray-300 truncate" id="floatingSubLabel">今日・語文功課</div>
+        <div class="text-sm sm:text-base font-bold truncate" id="todaySummaryText">
+          欠交 <span class="text-iosRed text-lg font-extrabold">0</span> 人 · 需重做 <span class="text-amber-400 text-lg font-extrabold">0</span> 人
+        </div>
+      </div>
+      <button onclick="copyTodayMissing()" class="shrink-0 bg-rose-600 hover:bg-rose-700 active:bg-rose-800 text-white font-semibold text-sm px-3.5 py-2.5 rounded-xl shadow-xs flex items-center gap-1.5 tap-scale">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" />
+        </svg>
+        複製追收名單
+      </button>
+    </div>
+  </div>
+
+  <!-- 底部三大分頁導航列 (iOS Tab Bar) -->
+  <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-gray-200 safe-bottom">
+    <div class="max-w-xl mx-auto grid grid-cols-3 h-14">
+      <button onclick="switchTab('record')" id="nav-record" class="flex flex-col items-center justify-center gap-0.5 text-rose-600 font-semibold">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+        </svg>
+        <span class="text-[11px]">今日登記</span>
+      </button>
+
+      <button onclick="switchTab('pending')" id="nav-pending" class="relative flex flex-col items-center justify-center gap-0.5 text-iosGray font-medium">
+        <div class="relative">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="navPendingBadge" class="hidden absolute -top-1 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-iosRed text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </div>
+        <span class="text-[11px]">待追收</span>
+      </button>
+
+      <button onclick="switchTab('stats')" id="nav-stats" class="flex flex-col items-center justify-center gap-0.5 text-iosGray font-medium">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+        <span class="text-[11px]">異常排行</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== 彈窗一：設定與班級名單管理 ==================== -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-iosBg w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="bg-white px-5 py-4 border-b border-gray-200 flex items-center justify-between">
+        <h2 class="text-lg font-bold text-gray-900">初一Ｂ名單與設定</h2>
+        <button onclick="closeModal('settingsModal')" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5">
+        <!-- 班級名稱 -->
+        <div class="bg-white p-4 rounded-[14px] shadow-xs space-y-2">
+          <label class="block text-xs font-bold text-gray-500 uppercase">任教班級名稱</label>
+          <input type="text" id="settingClassName" placeholder="例如：初一Ｂ" class="w-full px-3.5 py-2.5 rounded-xl bg-iosBg text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-rose-500" />
+        </div>
+
+        <!-- 批次匯入/編輯學生名單 -->
+        <div class="bg-white p-4 rounded-[14px] shadow-xs space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-bold text-gray-500 uppercase">全班學生名單（每行一位）</label>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="clearSampleRoster()" class="text-xs text-iosRed font-semibold bg-red-50 px-2 py-0.5 rounded-md active:opacity-70">清空名單</button>
+              <span class="text-xs text-rose-600 font-semibold" id="studentCountPreview">共 27 人</span>
+            </div>
+          </div>
+          <p class="text-xs text-gray-500">目前共 27 人，可直接修改姓名或貼上名單（每行一位，自動依行號編座號）。保留原姓名可延續歷史欠交統計。</p>
+          <textarea id="settingStudentList" rows="10" oninput="updateStudentPreviewCount()" placeholder="01 陳子軒&#10;02 林欣怡&#10;03 張浩然..." class="w-full p-3 rounded-xl bg-iosBg text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-rose-500"></textarea>
+        </div>
+
+        <button onclick="saveSettings()" class="w-full py-3.5 rounded-[14px] bg-rose-600 text-white font-bold text-base shadow-md active:bg-rose-700 tap-scale">
+          儲存班級與名單
+        </button>
+
+        <!-- 自訂功課列表管理 -->
+        <div class="bg-white p-4 rounded-[14px] shadow-xs space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-bold text-gray-500 uppercase">自訂功課項目管理</label>
+            <span class="text-xs text-gray-400" id="savedTaskCountLabel">目前 0 項</span>
+          </div>
+          <p class="text-xs text-gray-500">您可以在首頁直接輸入並新增功課項目，亦可在此一鍵清空自建的功課列表（不影響歷史欠交紀錄）。</p>
+          <button onclick="clearAllCustomTasks()" class="w-full py-2.5 px-3 rounded-xl bg-red-50 text-iosRed font-semibold text-xs flex items-center justify-center gap-1.5 tap-scale">
+            清空所有自建的功課列表
+          </button>
+        </div>
+
+        <!-- 資料備份與還原 -->
+        <div class="bg-white p-4 rounded-[14px] shadow-xs space-y-3">
+          <label class="block text-xs font-bold text-gray-500 uppercase">資料安全備份與匯出報表</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="exportDataJSON()" class="py-2.5 px-3 rounded-xl bg-gray-100 text-gray-800 font-semibold text-xs flex items-center justify-center gap-1.5 tap-scale">
+              匯出備份 (JSON)
+            </button>
+            <button onclick="exportDataCSV()" class="py-2.5 px-3 rounded-xl bg-gray-100 text-gray-800 font-semibold text-xs flex items-center justify-center gap-1.5 tap-scale">
+              匯出 Excel (CSV)
+            </button>
+          </div>
+          <div class="pt-1">
+            <label class="w-full py-2.5 px-3 rounded-xl border border-dashed border-gray-300 text-rose-600 font-semibold text-xs flex items-center justify-center cursor-pointer hover:bg-rose-50">
+              <span>匯入備份檔還原資料 (.json)</span>
+              <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗二：加到 iPhone 主畫面教學 ==================== -->
+  <div id="pwaGuideModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-gray-900">放到 iPhone 手機桌面</h3>
+        <button onclick="closeModal('pwaGuideModal')" class="w-7 h-7 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center text-sm font-bold">✕</button>
+      </div>
+      <p class="text-sm text-gray-600 leading-relaxed">
+        將此網頁加入主畫面後，桌面會出現專屬朱紅色「文」字圖示，全螢幕開啟且資料離線保存：
+      </p>
+      <ol class="space-y-3 text-sm text-gray-800 bg-iosBg p-4 rounded-2xl">
+        <li class="flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+          <span>使用 iPhone 的 <strong>Safari 瀏覽器</strong>開啟本頁面。</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+          <span>點擊底部工具列中間的 <strong>「分享」按鈕</strong>（方框向上箭頭圖示）。</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+          <span>往下滑動選單，點擊 <strong>「加入主畫面」</strong>，再按右上角「新增」即完成！</span>
+        </li>
+      </ol>
+      <button onclick="closeModal('pwaGuideModal')" class="w-full py-3 rounded-[14px] bg-rose-600 text-white font-bold text-sm">我知道了</button>
+    </div>
+  </div>
+
+  <!-- 輕量級頂部提示 Toast (取代 alert) -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-gray-900/90 text-white px-4 py-2.5 rounded-full text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap">
+    已複製到剪貼簿
+  </div>
+
+  <!-- 隱藏的複製專用文字框 (相容 iOS Safari 與 iFrame) -->
+  <textarea id="clipboardHelper" class="fixed -left-[9999px] top-0 opacity-0" readonly></textarea>
+
+  <script>
+    // ==================== 1. 資料狀態與初始化 (初一Ｂ語文功作業情況 + 全班 27 人預設名單) ====================
+    const STORAGE_KEY = 'c1b_chi_hw_tracker_v2';
+    const LEGACY_STORAGE_KEY = 'c1b_chinese_hw_tracker_v1';
+    const DEFAULT_TASK_FALLBACK = '語文功課';
+
+    const DEFAULT_27_STUDENTS = [
+      { id: 's1', no: 1, name: '陳子軒' },
+      { id: 's2', no: 2, name: '林欣怡' },
+      { id: 's3', no: 3, name: '張浩然' },
+      { id: 's4', no: 4, name: '黃詩雅' },
+      { id: 's5', no: 5, name: '李俊傑' },
+      { id: 's6', no: 6, name: '王心瑜' },
+      { id: 's7', no: 7, name: '劉家豪' },
+      { id: 's8', no: 8, name: '吳嘉欣' },
+      { id: 's9', no: 9, name: '周宇軒' },
+      { id: 's10', no: 10, name: '蔡芷晴' },
+      { id: 's11', no: 11, name: '鄭柏宇' },
+      { id: 's12', no: 12, name: '謝詠琳' },
+      { id: 's13', no: 13, name: '許梓朗' },
+      { id: 's14', no: 14, name: '鄧凱晴' },
+      { id: 's15', no: 15, name: '曾俊熙' },
+      { id: 's16', no: 16, name: '何思穎' },
+      { id: 's17', no: 17, name: '郭子豪' },
+      { id: 's18', no: 18, name: '羅曉晴' },
+      { id: 's19', no: 19, name: '梁嘉明' },
+      { id: 's20', no: 20, name: '宋敏儀' },
+      { id: 's21', no: 21, name: '唐浩文' },
+      { id: 's22', no: 22, name: '葉子晴' },
+      { id: 's23', no: 23, name: '潘志豪' },
+      { id: 's24', no: 24, name: '蘇婉婷' },
+      { id: 's25', no: 25, name: '盧俊賢' },
+      { id: 's26', no: 26, name: '袁雅雯' },
+      { id: 's27', no: 27, name: '鍾偉傑' }
+    ];
+
+    const DEFAULT_DATA = {
+      className: '初一Ｂ',
+      // 初始狀態下，功課列表完全為空，由老師/課代表自己填寫與管理
+      customTasks: [],
+      students: DEFAULT_27_STUDENTS,
+      // 異常紀錄陣列：{ id, date: 'YYYY-MM-DD', taskName: '語文功課' | 自訂名稱, studentId: 's1', type: 'missing' | 'redo', status: 'missing' | 'submitted', resolvedAt: timestamp }
+      records: []
+    };
+
+    let appData = loadData();
+    let currentTab = 'record';
+    let selectedDate = getTodayStr();
+    // 當前選中的功課名稱；null 代表未選取任何自訂項目（系統預設歸類為「語文功課」）
+    let selectedTaskName = null;
+    let pendingGroupBy = 'student'; // 'student' | 'date'
+    let pendingFilterType = 'all'; // 'all' | 'missing' | 'redo'
+    let statsRange = 'week'; // 'week' | 'month' | 'all' | 'custom'
+    let statsMode = 'all'; // 'all' | 'missing' | 'redo'
+    let expandedStudentStats = new Set();
+
+    function normalizeRecord(r) {
+      return {
+        ...r,
+        type: r.type === 'redo' ? 'redo' : 'missing'
+      };
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          // 檢查是否有舊版紀錄可無痛遷移，並自動補足至 27 人
+          const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (legacyRaw) {
+            const legacy = JSON.parse(legacyRaw);
+            const existingStudents = Array.isArray(legacy.students) ? [...legacy.students] : [];
+            const existingNos = new Set(existingStudents.map(s => s.no));
+            DEFAULT_27_STUDENTS.forEach(defSt => {
+              if (!existingNos.has(defSt.no)) {
+                existingStudents.push({ ...defSt });
+              }
+            });
+            existingStudents.sort((a, b) => a.no - b.no);
+            const migrated = {
+              className: legacy.className || DEFAULT_DATA.className,
+              customTasks: Array.isArray(legacy.customTasks) ? legacy.customTasks : [],
+              students: existingStudents,
+              records: Array.isArray(legacy.records) ? legacy.records.map(normalizeRecord) : []
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+            return migrated;
+          }
+          return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          className: parsed.className || DEFAULT_DATA.className,
+          customTasks: Array.isArray(parsed.customTasks) ? parsed.customTasks : [],
+          students: Array.isArray(parsed.students) && parsed.students.length > 0 ? parsed.students : JSON.parse(JSON.stringify(DEFAULT_27_STUDENTS)),
+          records: Array.isArray(parsed.records) ? parsed.records.map(normalizeRecord) : []
+        };
+      } catch (e) {
+        console.error('讀取本地資料失敗:', e);
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        showToast('儲存空間已滿，建議匯出備份');
+      }
+    }
+
+    function getEffectiveTaskName() {
+      return selectedTaskName || DEFAULT_TASK_FALLBACK;
+    }
+
+    // ==================== 2. 日期輔助函式 ====================
+    function getTodayStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatDisplayDate(dateStr) {
+      const today = getTodayStr();
+      if (dateStr === today) return '今天';
+      const d1 = new Date(today + 'T00:00:00');
+      const d2 = new Date(dateStr + 'T00:00:00');
+      const diffDays = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+      if (diffDays === -1) return '昨天';
+      if (diffDays === -2) return '前天';
+      if (diffDays === 1) return '明天';
+      const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+      return `週${weekdays[d2.getDay()]}`;
+    }
+
+    function formatShortDate(dateStr) {
+      const parts = dateStr.split('-');
+      return `${parseInt(parts[1])}/${parseInt(parts[2])}`;
+    }
+
+    function formatChineseMonthDay(dateStr) {
+      const parts = dateStr.split('-');
+      return `${parseInt(parts[1])}月${parseInt(parts[2])}日`;
+    }
+
+    function changeDate(delta) {
+      const d = new Date(selectedDate + 'T00:00:00');
+      d.setDate(d.getDate() + delta);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      selectedDate = `${y}-${m}-${day}`;
+      updateDateUI();
+      renderRecordGrid();
+    }
+
+    function onDateInput(val) {
+      if (!val) return;
+      selectedDate = val;
+      updateDateUI();
+      renderRecordGrid();
+    }
+
+    function goToday() {
+      selectedDate = getTodayStr();
+      updateDateUI();
+      renderRecordGrid();
+    }
+
+    function updateDateUI() {
+      const picker = document.getElementById('datePicker');
+      const badge = document.getElementById('dateBadge');
+      const todayBtn = document.getElementById('todayBtn');
+      picker.value = selectedDate;
+      const label = formatDisplayDate(selectedDate);
+      badge.textContent = label;
+
+      if (selectedDate === getTodayStr()) {
+        badge.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700';
+        todayBtn.classList.add('hidden');
+      } else {
+        badge.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700';
+        todayBtn.classList.remove('hidden');
+      }
+    }
+
+    // ==================== 3. 分頁切換與整體渲染 ====================
+    function switchTab(tab) {
+      currentTab = tab;
+      ['record', 'pending', 'stats'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          navBtn.classList.remove('text-iosGray', 'font-medium');
+          navBtn.classList.add('text-rose-600', 'font-semibold');
+        } else {
+          navBtn.classList.remove('text-rose-600', 'font-semibold');
+          navBtn.classList.add('text-iosGray', 'font-medium');
+        }
+      });
+
+      const isRecord = tab === 'record';
+      document.getElementById('recordControls').classList.toggle('hidden', !isRecord);
+      document.getElementById('recordFloatingBar').classList.toggle('hidden', !isRecord);
+
+      const subtitleMap = {
+        record: '點擊循環：已交 → 欠交 → 需重做',
+        pending: '補交或重交後點擊右側綠色按鈕銷帳',
+        stats: '統計區間內初一Ｂ語文欠交與重做排行'
+      };
+      document.getElementById('headerSubtitle').textContent = subtitleMap[tab];
+
+      if (tab === 'record') renderRecordGrid();
+      if (tab === 'pending') renderPendingList();
+      if (tab === 'stats') renderStats();
+    }
+
+    function updatePendingBadge() {
+      const count = appData.records.filter(r => r.status === 'missing').length;
+      const badge = document.getElementById('navPendingBadge');
+      if (!badge) return;
+      if (count > 0) {
+        badge.textContent = count > 99 ? '99+' : count;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    // ==================== 4. 自訂功課項目管理（新增、點選切換、刪除） ====================
+    function addCustomTaskItem() {
+      const input = document.getElementById('newTaskInput');
+      const val = input.value.trim();
+      if (!val) {
+        showToast('請先輸入功課名稱');
+        input.focus();
+        return;
+      }
+
+      if (!appData.customTasks.includes(val)) {
+        appData.customTasks.unshift(val);
+      }
+      selectedTaskName = val;
+      input.value = '';
+      saveData();
+      renderCustomTaskTags();
+      renderRecordGrid();
+      showToast(`已切換功課項目：${val}`);
+    }
+
+    function selectCustomTask(taskName) {
+      if (selectedTaskName === taskName) {
+        selectedTaskName = null;
+      } else {
+        selectedTaskName = taskName;
+      }
+      renderCustomTaskTags();
+      renderRecordGrid();
+    }
+
+    function deleteCustomTask(event, taskName) {
+      event.stopPropagation();
+      appData.customTasks = appData.customTasks.filter(t => t !== taskName);
+      if (selectedTaskName === taskName) {
+        selectedTaskName = null;
+      }
+      saveData();
+      renderCustomTaskTags();
+      renderRecordGrid();
+      showToast(`已移除項目「${taskName}」`);
+    }
+
+    function renderCustomTaskTags() {
+      const container = document.getElementById('customTaskTagsContainer');
+      if (!container) return;
+
+      // 計算選定日期當天，各個功課項目的異常（欠交+需重做）人數
+      const dayUnresolved = appData.records.filter(
+        r => r.date === selectedDate && r.status === 'missing'
+      );
+      const countByTask = new Map();
+      dayUnresolved.forEach(r => {
+        const t = r.taskName || DEFAULT_TASK_FALLBACK;
+        countByTask.set(t, (countByTask.get(t) || 0) + 1);
+      });
+
+      const activeTask = getEffectiveTaskName();
+      const activeCount = countByTask.get(activeTask) || 0;
+
+      // 同步更新上方「正在登記：XXX」顯眼橫幅
+      const bannerTitle = document.getElementById('activeTaskBannerTitle');
+      const bannerBadge = document.getElementById('activeTaskItemCountBadge');
+      if (bannerTitle) bannerTitle.textContent = activeTask;
+      if (bannerBadge) {
+        bannerBadge.textContent = activeCount > 0 ? `本項 ${activeCount} 人異常` : '本項全員已交';
+        bannerBadge.className = activeCount > 0
+          ? 'shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-600 text-white shadow-2xs'
+          : 'shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-emerald-700 border border-emerald-200';
+      }
+
+      if (appData.customTasks.length === 0) {
+        container.innerHTML = `<span class="text-[11px] text-gray-500 py-0.5">💡 一天有多樣功課時，在上方輸入名稱按「+ 新增並切換」即可分開點名</span>`;
+        return;
+      }
+
+      const defaultCount = countByTask.get(DEFAULT_TASK_FALLBACK) || 0;
+      const defaultSelected = selectedTaskName === null;
+      const defaultChipClass = defaultSelected
+        ? 'bg-gray-900 text-white border-gray-900 ring-2 ring-gray-900/20 shadow-xs'
+        : 'bg-iosBg text-gray-700 border-gray-300/80 hover:bg-gray-200/70';
+      const defaultCountTag = defaultCount > 0
+        ? `<span class="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${defaultSelected ? 'bg-rose-500 text-white' : 'bg-rose-100 text-rose-700'}">${defaultCount}</span>`
+        : '';
+
+      const defaultChipHtml = `
+        <button type="button" onclick="selectCustomTask(null)"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition tap-scale ${defaultChipClass}">
+          ${defaultSelected ? '<span>✓</span>' : ''}
+          <span>${DEFAULT_TASK_FALLBACK}</span>
+          ${defaultCountTag}
+        </button>
+      `;
+
+      const customChipsHtml = appData.customTasks.map(task => {
+        const isSelected = selectedTaskName === task;
+        const tCount = countByTask.get(task) || 0;
+        const chipClass = isSelected
+          ? 'bg-rose-600 text-white border-rose-600 ring-2 ring-rose-500/25 shadow-sm'
+          : 'bg-white text-gray-800 border-gray-300 hover:bg-rose-50/50';
+        const closeClass = isSelected ? 'text-white/85 hover:text-white bg-white/15' : 'text-gray-400 hover:text-gray-700 bg-gray-100';
+        const countBadgeHtml = tCount > 0
+          ? `<span class="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${isSelected ? 'bg-white text-rose-600' : 'bg-rose-100 text-rose-700'}">${tCount}</span>`
+          : '';
+        const safeTaskAttr = escapeHtml(task).replace(/'/g, '&#39;');
+
+        return `
+          <div onclick="selectCustomTask('${safeTaskAttr}')"
+            class="inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition tap-scale ${chipClass}">
+            ${isSelected ? '<span>✓</span>' : ''}
+            <span>${escapeHtml(task)}</span>
+            ${countBadgeHtml}
+            <button type="button" onclick="deleteCustomTask(event, '${safeTaskAttr}')"
+              class="w-4 h-4 rounded-full flex items-center justify-center text-[11px] font-bold ml-0.5 ${closeClass}" title="刪除此項目">×</button>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = defaultChipHtml + customChipsHtml;
+    }
+
+    // ==================== 5. 分頁一：今日登記核心邏輯（三態循環：已交 → 欠交 → 需重做） ====================
+    function renderRecordGrid() {
+      const grid = document.getElementById('studentGrid');
+      const activeTask = getEffectiveTaskName();
+
+      // 篩選出「選定日期」且「當前功課名稱」的紀錄
+      const taskDayRecords = appData.records.filter(
+        r => r.date === selectedDate && (r.taskName || DEFAULT_TASK_FALLBACK) === activeTask
+      );
+
+      // 同時統計該學生在「選定日期」當天所有未解決的異常紀錄（欠交 + 需重做）
+      const allDayUnresolved = appData.records.filter(
+        r => r.date === selectedDate && r.status === 'missing'
+      );
+
+      grid.innerHTML = appData.students.map(student => {
+        const rec = taskDayRecords.find(r => r.studentId === student.id);
+        const isUnresolved = rec && rec.status === 'missing';
+        const recType = rec ? (rec.type || 'missing') : 'missing';
+        const isMissing = isUnresolved && recType === 'missing';
+        const isRedo = isUnresolved && recType === 'redo';
+        const isSubmittedDone = rec && rec.status === 'submitted';
+
+        // 檢查該生今天是否在其他功課項目也有「欠交」或「需重做」
+        const otherDayRecords = allDayUnresolved.filter(
+          r => r.studentId === student.id && (r.taskName || DEFAULT_TASK_FALLBACK) !== activeTask
+        );
+        const otherMissingTasks = otherDayRecords
+          .filter(r => (r.type || 'missing') === 'missing')
+          .map(r => r.taskName || DEFAULT_TASK_FALLBACK);
+        const otherRedoTasks = otherDayRecords
+          .filter(r => r.type === 'redo')
+          .map(r => r.taskName || DEFAULT_TASK_FALLBACK);
+
+        let cardClass = 'bg-white border-emerald-200/90 text-gray-900 shadow-2xs';
+        let badgeHtml = `<span class="text-[11px] font-semibold text-iosGreen bg-green-50 px-2 py-0.5 rounded-md">已交</span>`;
+        let noClass = 'bg-gray-100 text-gray-600';
+
+        if (isMissing) {
+          cardClass = 'bg-red-600 border-red-600 text-white shadow-md shadow-red-500/20';
+          badgeHtml = `<span class="text-[11px] font-bold text-red-600 bg-white px-2 py-0.5 rounded-md">欠交</span>`;
+          noClass = 'bg-white/20 text-white';
+        } else if (isRedo) {
+          cardClass = 'bg-amber-600 border-amber-600 text-white shadow-md shadow-amber-500/20';
+          badgeHtml = `<span class="text-[11px] font-bold text-amber-700 bg-white px-2 py-0.5 rounded-md">需重做</span>`;
+          noClass = 'bg-white/20 text-white';
+        } else if (isSubmittedDone) {
+          const doneLabel = recType === 'redo' ? '已重交 ✓' : '已補交 ✓';
+          cardClass = 'bg-emerald-50/90 border-emerald-300 text-gray-900';
+          badgeHtml = `<span class="text-[11px] font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md">${doneLabel}</span>`;
+          noClass = 'bg-emerald-100 text-emerald-800';
+        }
+
+        const secondaryHints = [];
+        if (otherMissingTasks.length > 0) secondaryHints.push(`另欠：${otherMissingTasks.join('、')}`);
+        if (otherRedoTasks.length > 0) secondaryHints.push(`另重做：${otherRedoTasks.join('、')}`);
+
+        const otherHintHtml = secondaryHints.length > 0
+          ? `<div class="text-[11px] font-bold mt-1 px-1.5 py-0.5 rounded-md truncate ${isUnresolved ? 'bg-black/20 text-white' : 'bg-rose-100 text-rose-800'}">${escapeHtml(secondaryHints.join('｜'))}</div>`
+          : '';
+
+        return `
+          <button onclick="toggleStudentMissing('${student.id}')"
+            class="p-2.5 sm:p-3 rounded-[14px] border transition-all duration-150 flex flex-col justify-between min-h-[68px] text-left tap-scale ${cardClass}">
+            <div class="w-full flex items-center justify-between gap-1">
+              <span class="text-[11px] font-bold px-1.5 py-0.5 rounded-md ${noClass}">${String(student.no).padStart(2, '0')}</span>
+              ${badgeHtml}
+            </div>
+            <div class="w-full mt-1.5">
+              <div class="text-[15px] font-bold tracking-wide truncate leading-snug">
+                ${escapeHtml(student.name)}
+              </div>
+              ${otherHintHtml}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // 更新底部浮動列資訊（同時統計今日欠交與需重做人數）
+      const uniqueTodayMissingStudents = new Set(
+        allDayUnresolved.filter(r => (r.type || 'missing') === 'missing').map(r => r.studentId)
+      ).size;
+      const uniqueTodayRedoStudents = new Set(
+        allDayUnresolved.filter(r => r.type === 'redo').map(r => r.studentId)
+      ).size;
+
+      const summaryEl = document.getElementById('todaySummaryText');
+      if (uniqueTodayMissingStudents === 0 && uniqueTodayRedoStudents === 0) {
+        summaryEl.innerHTML = `<span class="text-emerald-400">全員已交且合格 ✓</span>`;
+      } else {
+        summaryEl.innerHTML = `欠交 <span class="text-iosRed text-lg font-extrabold">${uniqueTodayMissingStudents}</span> 人 · 需重做 <span class="text-amber-400 text-lg font-extrabold">${uniqueTodayRedoStudents}</span> 人`;
+      }
+
+      document.getElementById('floatingSubLabel').textContent = `${formatDisplayDate(selectedDate)} (${formatShortDate(selectedDate)})・目前項目：${activeTask}`;
+      renderCustomTaskTags();
+      updatePendingBadge();
+    }
+
+    function toggleStudentMissing(studentId) {
+      if (navigator.vibrate) navigator.vibrate(15);
+
+      const activeTask = getEffectiveTaskName();
+      const idx = appData.records.findIndex(
+        r => r.date === selectedDate &&
+             r.studentId === studentId &&
+             (r.taskName || DEFAULT_TASK_FALLBACK) === activeTask
+      );
+
+      if (idx === -1) {
+        // 狀態 1：已交 → 欠交
+        appData.records.push({
+          id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          date: selectedDate,
+          taskName: activeTask,
+          studentId: studentId,
+          type: 'missing',
+          status: 'missing',
+          resolvedAt: null
+        });
+      } else {
+        const current = appData.records[idx];
+        const currentType = current.type || 'missing';
+        if (current.status === 'missing' && currentType === 'missing') {
+          // 狀態 2：欠交 → 需重做
+          current.type = 'redo';
+          current.status = 'missing';
+          current.resolvedAt = null;
+        } else if (current.status === 'missing' && currentType === 'redo') {
+          // 狀態 3：需重做 → 恢復已交
+          appData.records.splice(idx, 1);
+        } else {
+          // 若原本是「已補交/已重交」，重新點擊則從「欠交」開始循環
+          current.type = 'missing';
+          current.status = 'missing';
+          current.resolvedAt = null;
+        }
+      }
+
+      saveData();
+      renderRecordGrid();
+    }
+
+    function markAllSubmittedForToday() {
+      const activeTask = getEffectiveTaskName();
+      const hasUnresolved = appData.records.some(
+        r => r.date === selectedDate &&
+             r.status === 'missing' &&
+             (r.taskName || DEFAULT_TASK_FALLBACK) === activeTask
+      );
+      if (!hasUnresolved) {
+        showToast(`「${activeTask}」目前無欠交或重做紀錄`);
+        return;
+      }
+      appData.records = appData.records.filter(
+        r => !(r.date === selectedDate && r.status === 'missing' && (r.taskName || DEFAULT_TASK_FALLBACK) === activeTask)
+      );
+      saveData();
+      renderRecordGrid();
+      showToast(`已清空「${activeTask}」異常紀錄`);
+    }
+
+    function copyTodayMissing() {
+      const allDayUnresolved = appData.records.filter(
+        r => r.date === selectedDate && r.status === 'missing'
+      );
+
+      if (allDayUnresolved.length === 0) {
+        showToast('太棒了！今日語文作業全員已交且合格');
+        return;
+      }
+
+      const buildGroupedNames = (targetType) => {
+        const filtered = allDayUnresolved.filter(r => (r.type || 'missing') === targetType);
+        const studentTasksMap = new Map();
+        filtered.forEach(r => {
+          if (!studentTasksMap.has(r.studentId)) studentTasksMap.set(r.studentId, []);
+          const tName = r.taskName || DEFAULT_TASK_FALLBACK;
+          if (tName !== DEFAULT_TASK_FALLBACK) {
+            studentTasksMap.get(r.studentId).push(tName);
+          }
+        });
+
+        const students = Array.from(studentTasksMap.keys())
+          .map(id => appData.students.find(s => s.id === id))
+          .filter(Boolean)
+          .sort((a, b) => a.no - b.no);
+
+        const namesText = students.map(s => {
+          const tasks = studentTasksMap.get(s.id);
+          const detail = tasks && tasks.length > 0 ? `（${tasks.join('、')}）` : '';
+          return `${String(s.no).padStart(2, '0')} ${s.name}${detail}`;
+        }).join('、');
+
+        return { count: students.length, namesText };
+      };
+
+      const missingGroup = buildGroupedNames('missing');
+      const redoGroup = buildGroupedNames('redo');
+
+      const lines = [`【${formatChineseMonthDay(selectedDate)} 初一Ｂ語文功作業追收名單】`];
+      if (missingGroup.count > 0) {
+        lines.push(`❌ 欠交（${missingGroup.count}人）：${missingGroup.namesText}`);
+      }
+      if (redoGroup.count > 0) {
+        lines.push(`🔄 需重做（${redoGroup.count}人）：${redoGroup.namesText}`);
+      }
+      lines.push('請盡快補交／重做！');
+
+      copyToClipboard(lines.join('\n'), '已複製追收名單，可直接貼上群組！');
+    }
+
+    // ==================== 6. 分頁二：待追收清單 ====================
+    function setPendingGroup(mode) {
+      pendingGroupBy = mode;
+      const btnStudent = document.getElementById('groupByStudentBtn');
+      const btnDate = document.getElementById('groupByDateBtn');
+      if (mode === 'student') {
+        btnStudent.className = 'px-3 py-1.5 rounded-lg bg-white text-gray-900 shadow-2xs transition';
+        btnDate.className = 'px-3 py-1.5 rounded-lg text-gray-500 transition';
+      } else {
+        btnDate.className = 'px-3 py-1.5 rounded-lg bg-white text-gray-900 shadow-2xs transition';
+        btnStudent.className = 'px-3 py-1.5 rounded-lg text-gray-500 transition';
+      }
+      renderPendingList();
+    }
+
+    function setPendingFilter(filterType) {
+      pendingFilterType = filterType;
+      ['all', 'missing', 'redo'].forEach(t => {
+        const btn = document.getElementById(`pendingFilter-${t}`);
+        if (t === filterType) {
+          btn.className = 'py-1.5 rounded-lg bg-white text-gray-900 shadow-2xs transition';
+        } else {
+          btn.className = 'py-1.5 rounded-lg text-gray-500 transition';
+        }
+      });
+      renderPendingList();
+    }
+
+    function getTypeBadgeHtml(type) {
+      if (type === 'redo') {
+        return `<span class="inline-block text-[11px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">需重做</span>`;
+      }
+      return `<span class="inline-block text-[11px] font-bold px-1.5 py-0.5 rounded bg-red-100 text-red-700">欠交</span>`;
+    }
+
+    function renderPendingList() {
+      const container = document.getElementById('pendingListContainer');
+      const allUnresolved = appData.records.filter(r => r.status === 'missing');
+      const missingOnly = allUnresolved.filter(r => (r.type || 'missing') === 'missing');
+      const redoOnly = allUnresolved.filter(r => r.type === 'redo');
+
+      document.getElementById('totalPendingMissingCount').textContent = missingOnly.length;
+      document.getElementById('totalPendingRedoCount').textContent = redoOnly.length;
+
+      document.getElementById('pendingFilter-all').textContent = `全部 (${allUnresolved.length})`;
+      document.getElementById('pendingFilter-missing').textContent = `僅欠交 (${missingOnly.length})`;
+      document.getElementById('pendingFilter-redo').textContent = `僅需重做 (${redoOnly.length})`;
+
+      updatePendingBadge();
+
+      const filteredRecords = allUnresolved.filter(r => {
+        const t = r.type || 'missing';
+        if (pendingFilterType === 'missing') return t === 'missing';
+        if (pendingFilterType === 'redo') return t === 'redo';
+        return true;
+      });
+
+      if (filteredRecords.length === 0) {
+        const emptyTitle = allUnresolved.length === 0
+          ? '目前沒有待補交或需重做的作業'
+          : (pendingFilterType === 'missing' ? '目前沒有欠交作業' : '目前沒有需重做的作業');
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-10 text-center shadow-xs border border-gray-200/60">
+            <div class="w-14 h-14 rounded-full bg-green-100 text-iosGreen flex items-center justify-center mx-auto mb-3 text-2xl font-bold">✓</div>
+            <h3 class="text-base font-bold text-gray-900">${emptyTitle}</h3>
+            <p class="text-xs text-gray-500 mt-1">所有篩選項目均已處理完成！</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (pendingGroupBy === 'student') {
+        const map = new Map();
+        filteredRecords.forEach(r => {
+          if (!map.has(r.studentId)) map.set(r.studentId, []);
+          map.get(r.studentId).push(r);
+        });
+
+        const sortedStudentIds = Array.from(map.keys()).sort((a, b) => {
+          const sa = appData.students.find(s => s.id === a);
+          const sb = appData.students.find(s => s.id === b);
+          return (sa ? sa.no : 999) - (sb ? sb.no : 999);
+        });
+
+        container.innerHTML = sortedStudentIds.map(studentId => {
+          const student = appData.students.find(s => s.id === studentId) || { no: '?', name: '已移除學生' };
+          const items = map.get(studentId).sort((a, b) => b.date.localeCompare(a.date));
+
+          return `
+            <div class="bg-white rounded-[14px] p-4 shadow-xs border border-gray-200/60 space-y-2.5">
+              <div class="flex items-center justify-between border-b border-gray-100 pb-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold bg-gray-100 text-gray-700 px-2 py-0.5 rounded-lg">${String(student.no).padStart(2, '0')}</span>
+                  <span class="text-base font-bold text-gray-900">${escapeHtml(student.name)}</span>
+                  <span class="text-xs font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full">待處理 ${items.length} 份</span>
+                </div>
+                ${items.length > 1 ? `<button onclick="resolveAllForStudent('${studentId}')" class="text-xs font-semibold text-iosGreen bg-green-50 px-2.5 py-1 rounded-lg active:opacity-70">一鍵全清 ✓</button>` : ''}
+              </div>
+              <div class="divide-y divide-gray-100">
+                ${items.map(item => {
+                  const isRedo = item.type === 'redo';
+                  const btnLabel = isRedo ? '已重交 ✓' : '已補交 ✓';
+                  return `
+                    <div class="py-2 first:pt-0 last:pb-0 flex items-center justify-between gap-2">
+                      <div class="min-w-0 flex items-center flex-wrap gap-1.5">
+                        <span class="text-sm font-bold text-gray-800">${formatShortDate(item.date)} (${formatDisplayDate(item.date)})</span>
+                        ${getTypeBadgeHtml(item.type)}
+                        <span class="inline-block text-xs font-medium px-2 py-0.5 rounded bg-gray-100 text-gray-700">${escapeHtml(item.taskName || DEFAULT_TASK_FALLBACK)}</span>
+                      </div>
+                      <button onclick="resolveRecord('${item.id}')" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-iosGreen text-white font-semibold text-xs shadow-2xs active:bg-green-600 tap-scale">
+                        ${btnLabel}
+                      </button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        const map = new Map();
+        filteredRecords.forEach(r => {
+          if (!map.has(r.date)) map.set(r.date, []);
+          map.get(r.date).push(r);
+        });
+
+        const sortedDates = Array.from(map.keys()).sort((a, b) => b.localeCompare(a));
+
+        container.innerHTML = sortedDates.map(date => {
+          const items = map.get(date).sort((a, b) => {
+            const sa = appData.students.find(s => s.id === a.studentId);
+            const sb = appData.students.find(s => s.id === b.studentId);
+            return (sa ? sa.no : 999) - (sb ? sb.no : 999);
+          });
+          return `
+            <div class="bg-white rounded-[14px] p-4 shadow-xs border border-gray-200/60 space-y-2.5">
+              <div class="flex items-center justify-between border-b border-gray-100 pb-2">
+                <span class="text-sm font-bold text-gray-900">${formatChineseMonthDay(date)} <span class="text-rose-600">(${formatDisplayDate(date)})</span></span>
+                <span class="text-xs font-bold text-rose-600">${items.length} 份待處理</span>
+              </div>
+              <div class="divide-y divide-gray-100">
+                ${items.map(item => {
+                  const st = appData.students.find(s => s.id === item.studentId) || { no: '?', name: '未知' };
+                  const isRedo = item.type === 'redo';
+                  const btnLabel = isRedo ? '已重交 ✓' : '已補交 ✓';
+                  return `
+                    <div class="py-2 first:pt-0 last:pb-0 flex items-center justify-between gap-2">
+                      <div class="flex items-center flex-wrap gap-1.5 min-w-0">
+                        <span class="text-xs font-bold bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded shrink-0">${String(st.no).padStart(2, '0')}</span>
+                        <span class="text-sm font-bold text-gray-900 truncate">${escapeHtml(st.name)}</span>
+                        ${getTypeBadgeHtml(item.type)}
+                        <span class="text-xs font-medium px-2 py-0.5 rounded bg-gray-100 text-gray-700 shrink-0">${escapeHtml(item.taskName || DEFAULT_TASK_FALLBACK)}</span>
+                      </div>
+                      <button onclick="resolveRecord('${item.id}')" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-iosGreen text-white font-semibold text-xs shadow-2xs active:bg-green-600 tap-scale">
+                        ${btnLabel}
+                      </button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function resolveRecord(recordId) {
+      const rec = appData.records.find(r => r.id === recordId);
+      if (!rec) return;
+      const isRedo = rec.type === 'redo';
+      rec.status = 'submitted';
+      rec.resolvedAt = Date.now();
+      saveData();
+      renderPendingList();
+      showToast(isRedo ? '已標記為重交完成 ✓' : '已標記為補交完成 ✓');
+    }
+
+    function resolveAllForStudent(studentId) {
+      let count = 0;
+      appData.records.forEach(r => {
+        const matchesFilter = pendingFilterType === 'all' || (r.type || 'missing') === pendingFilterType;
+        if (r.studentId === studentId && r.status === 'missing' && matchesFilter) {
+          r.status = 'submitted';
+          r.resolvedAt = Date.now();
+          count++;
+        }
+      });
+      if (count > 0) {
+        saveData();
+        renderPendingList();
+        showToast(`已一次銷帳 ${count} 份作業 ✓`);
+      }
+    }
+
+    function copyAllPending() {
+      const allUnresolved = appData.records.filter(r => r.status === 'missing');
+      if (allUnresolved.length === 0) {
+        showToast('目前沒有待追收的作業');
+        return;
+      }
+
+      const map = new Map();
+      allUnresolved.forEach(r => {
+        if (!map.has(r.studentId)) map.set(r.studentId, []);
+        const tName = r.taskName || DEFAULT_TASK_FALLBACK;
+        const typeLabel = r.type === 'redo' ? '重做' : '欠交';
+        const tagText = tName !== DEFAULT_TASK_FALLBACK ? `${typeLabel}·${tName}` : typeLabel;
+        map.get(r.studentId).push(`${formatShortDate(r.date)}(${tagText})`);
+      });
+
+      const lines = [];
+      appData.students.forEach(st => {
+        if (map.has(st.id)) {
+          lines.push(`${String(st.no).padStart(2, '0')} ${st.name}：${map.get(st.id).join('、')}`);
+        }
+      });
+
+      const text = `【${appData.className}語文功作業待追收總清單】\n截至 ${formatChineseMonthDay(getTodayStr())}，以下同學尚有作業需補交或重做：\n${lines.join('\n')}\n請盡快交齊！`;
+      copyToClipboard(text, '已複製全部待追收名單！');
+    }
+
+    // ==================== 7. 分頁三：異常排行榜 / 統計（欠交 + 需重做） ====================
+    function setStatsRange(range) {
+      statsRange = range;
+      ['week', 'month', 'all', 'custom'].forEach(r => {
+        const btn = document.getElementById(`range-${r}`);
+        if (r === range) {
+          btn.className = 'py-1.5 rounded-lg bg-white text-gray-900 shadow-2xs';
+        } else {
+          btn.className = 'py-1.5 rounded-lg text-gray-500';
+        }
+      });
+
+      const customBox = document.getElementById('customDateRangeBox');
+      if (range === 'custom') {
+        customBox.classList.remove('hidden');
+        const startInput = document.getElementById('statsStartDate');
+        const endInput = document.getElementById('statsEndDate');
+        if (!endInput.value) endInput.value = getTodayStr();
+        if (!startInput.value) {
+          const d = new Date();
+          d.setDate(d.getDate() - 30);
+          startInput.value = d.toISOString().slice(0, 10);
+        }
+      } else {
+        customBox.classList.add('hidden');
+      }
+
+      renderStats();
+    }
+
+    function setStatsMode(mode) {
+      statsMode = mode;
+      ['all', 'missing', 'redo'].forEach(m => {
+        const btn = document.getElementById(`statsMode-${m}`);
+        if (m === mode) {
+          btn.className = 'py-1.5 rounded-lg bg-white text-gray-900 shadow-2xs';
+        } else {
+          btn.className = 'py-1.5 rounded-lg text-gray-500';
+        }
+      });
+      renderStats();
+    }
+
+    function getFilteredRecordsForStats() {
+      const today = new Date(getTodayStr() + 'T00:00:00');
+      let startStr = '0000-01-01';
+      let endStr = '9999-12-31';
+      let label = '全部紀錄';
+
+      if (statsRange === 'week') {
+        const day = today.getDay() || 7;
+        const monday = new Date(today);
+        monday.setDate(today.getDate() - (day - 1));
+        startStr = monday.toISOString().slice(0, 10);
+        endStr = getTodayStr();
+        label = `本週 (${formatShortDate(startStr)} ~ 今日)`;
+      } else if (statsRange === 'month') {
+        const y = today.getFullYear();
+        const m = String(today.getMonth() + 1).padStart(2, '0');
+        startStr = `${y}-${m}-01`;
+        endStr = getTodayStr();
+        label = `${today.getMonth() + 1}月份`;
+      } else if (statsRange === 'custom') {
+        startStr = document.getElementById('statsStartDate').value || '0000-01-01';
+        endStr = document.getElementById('statsEndDate').value || '9999-12-31';
+        label = `${startStr} 至 ${endStr}`;
+      }
+
+      document.getElementById('statsRangeLabel').textContent = `統計範圍：${label}`;
+
+      return appData.records.filter(r => r.date >= startStr && r.date <= endStr);
+    }
+
+    function renderStats() {
+      const filtered = getFilteredRecordsForStats();
+      const totalMissingAll = filtered.filter(r => (r.type || 'missing') === 'missing').length;
+      const totalRedoAll = filtered.filter(r => r.type === 'redo').length;
+
+      document.getElementById('statsTotalIncidents').textContent = filtered.length;
+      document.getElementById('statsMissingTotal').textContent = totalMissingAll;
+      document.getElementById('statsRedoTotal').textContent = totalRedoAll;
+
+      const container = document.getElementById('rankingListContainer');
+
+      const statsList = appData.students.map(st => {
+        const studentRecs = filtered.filter(r => r.studentId === st.id);
+        const missingCount = studentRecs.filter(r => (r.type || 'missing') === 'missing').length;
+        const redoCount = studentRecs.filter(r => r.type === 'redo').length;
+        const stillUnresolvedCount = studentRecs.filter(r => r.status === 'missing').length;
+
+        const metricValue = statsMode === 'missing'
+          ? missingCount
+          : (statsMode === 'redo' ? redoCount : studentRecs.length);
+
+        return {
+          student: st,
+          totalCount: studentRecs.length,
+          missingCount,
+          redoCount,
+          metricValue,
+          stillUnresolvedCount,
+          records: studentRecs.sort((a, b) => b.date.localeCompare(a.date))
+        };
+      });
+
+      statsList.sort((a, b) => {
+        if (b.metricValue !== a.metricValue) return b.metricValue - a.metricValue;
+        if (b.totalCount !== a.totalCount) return b.totalCount - a.totalCount;
+        if (b.stillUnresolvedCount !== a.stillUnresolvedCount) return b.stillUnresolvedCount - a.stillUnresolvedCount;
+        return a.student.no - b.student.no;
+      });
+
+      const maxMetric = Math.max(...statsList.map(s => s.metricValue), 1);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-10 text-center shadow-xs border border-gray-200/60">
+            <p class="text-sm font-bold text-gray-700">此時間段內無任何語文科欠交或重做紀錄</p>
+            <p class="text-xs text-gray-400 mt-1">可切換「全部紀錄」或自訂其他日期區間查看</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = statsList.map((item, idx) => {
+        const isZero = item.metricValue === 0;
+        const isExpanded = expandedStudentStats.has(item.student.id);
+
+        let rankBadge = `<span class="w-6 h-6 rounded-full bg-gray-100 text-gray-500 text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>`;
+        let cardBorder = 'border-gray-200/60';
+        let frequentTag = '';
+
+        if (!isZero) {
+          if (idx === 0) {
+            rankBadge = `<span class="w-6 h-6 rounded-full bg-iosRed text-white text-xs font-bold flex items-center justify-center shadow-2xs shrink-0">1</span>`;
+            cardBorder = 'border-red-200';
+            frequentTag = `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-red-600 text-white shrink-0">重點關注</span>`;
+          } else if (idx === 1 || idx === 2) {
+            rankBadge = `<span class="w-6 h-6 rounded-full bg-iosOrange text-white text-xs font-bold flex items-center justify-center shadow-2xs shrink-0">${idx + 1}</span>`;
+          }
+        }
+
+        // 堆疊進度條百分比（紅色代表欠交，琥珀色代表需重做）
+        let missingPct = 0;
+        let redoPct = 0;
+        if (statsMode === 'missing') {
+          missingPct = Math.round((item.missingCount / maxMetric) * 100);
+        } else if (statsMode === 'redo') {
+          redoPct = Math.round((item.redoCount / maxMetric) * 100);
+        } else {
+          missingPct = Math.round((item.missingCount / maxMetric) * 100);
+          redoPct = Math.round((item.redoCount / maxMetric) * 100);
+        }
+
+        const countSummaryHtml = statsMode === 'missing'
+          ? `欠交 <span class="text-base text-iosRed">${item.missingCount}</span> 次`
+          : (statsMode === 'redo'
+            ? `重做 <span class="text-base text-amber-600">${item.redoCount}</span> 次`
+            : `共 <span class="text-base ${idx === 0 && !isZero ? 'text-iosRed' : ''}">${item.totalCount}</span> 次 <span class="text-[11px] font-medium text-gray-500">(欠${item.missingCount}·重${item.redoCount})</span>`);
+
+        return `
+          <div class="bg-white rounded-[14px] p-3.5 shadow-xs border ${cardBorder} ${isZero ? 'opacity-60' : ''}">
+            <div onclick="toggleStudentDetail('${item.student.id}')" class="flex items-center gap-3 cursor-pointer">
+              ${rankBadge}
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="text-xs text-gray-400 font-semibold shrink-0">${String(item.student.no).padStart(2, '0')}</span>
+                    <span class="text-sm font-bold text-gray-900 truncate">${escapeHtml(item.student.name)}</span>
+                    ${frequentTag}
+                    ${item.stillUnresolvedCount > 0 ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 shrink-0">待追${item.stillUnresolvedCount}</span>` : ''}
+                  </div>
+                  <div class="text-xs font-bold ${isZero ? 'text-gray-400' : 'text-gray-900'} shrink-0">
+                    ${countSummaryHtml}
+                  </div>
+                </div>
+                <!-- 分段堆疊進度條（紅=欠交，琥珀=重做） -->
+                <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden flex">
+                  <div class="h-full bg-red-600 transition-all duration-300" style="width: ${missingPct}%"></div>
+                  <div class="h-full bg-amber-500 transition-all duration-300" style="width: ${redoPct}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 展開明細 -->
+            ${isExpanded && item.records.length > 0 ? `
+              <div class="mt-3 pt-2.5 border-t border-gray-100 space-y-1.5">
+                <div class="text-[11px] font-semibold text-gray-400">語文科異常明細（點擊收合）：</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${item.records.map(r => {
+                    const isRedo = r.type === 'redo';
+                    const typeText = isRedo ? '重做' : '欠交';
+                    const resolvedText = r.status === 'missing'
+                      ? (isRedo ? '待重交' : '未交')
+                      : (isRedo ? '已重交' : '已補');
+                    const pillStyle = r.status === 'missing'
+                      ? (isRedo
+                        ? 'bg-amber-50 text-amber-800 border border-amber-300'
+                        : 'bg-red-50 text-red-700 border border-red-200')
+                      : 'bg-gray-100 text-gray-600';
+                    return `
+                      <span class="text-xs px-2.5 py-1 rounded-lg font-medium ${pillStyle}">
+                        ${formatShortDate(r.date)} [${typeText}] ${escapeHtml(r.taskName || DEFAULT_TASK_FALLBACK)} (${resolvedText})
+                      </span>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleStudentDetail(studentId) {
+      if (expandedStudentStats.has(studentId)) {
+        expandedStudentStats.delete(studentId);
+      } else {
+        expandedStudentStats.add(studentId);
+      }
+      renderStats();
+    }
+
+    // ==================== 8. 設定、批次名單與備份還原 ====================
+    function openSettingsModal() {
+      document.getElementById('settingClassName').value = appData.className;
+      document.getElementById('settingStudentList').value = appData.students
+        .map(s => `${String(s.no).padStart(2, '0')} ${s.name}`)
+        .join('\n');
+      document.getElementById('savedTaskCountLabel').textContent = `目前 ${appData.customTasks.length} 項`;
+      updateStudentPreviewCount();
+      openModal('settingsModal');
+    }
+
+    function updateStudentPreviewCount() {
+      const lines = document.getElementById('settingStudentList').value
+        .split('\n')
+        .map(l => l.trim())
+        .filter(Boolean);
+      document.getElementById('studentCountPreview').textContent = `共 ${lines.length} 人`;
+    }
+
+    function clearSampleRoster() {
+      const textarea = document.getElementById('settingStudentList');
+      textarea.value = '';
+      updateStudentPreviewCount();
+      textarea.focus();
+      showToast('已清空輸入框，請貼上全班名單');
+    }
+
+    function saveSettings() {
+      const newClassName = document.getElementById('settingClassName').value.trim() || '初一Ｂ';
+      const rawLines = document.getElementById('settingStudentList').value
+        .split('\n')
+        .map(l => l.trim())
+        .filter(Boolean);
+
+      if (rawLines.length === 0) {
+        showToast('請至少輸入一位學生姓名');
+        return;
+      }
+
+      const oldMap = new Map();
+      appData.students.forEach(s => {
+        if (!oldMap.has(s.name)) oldMap.set(s.name, s.id);
+      });
+
+      const newStudents = rawLines.map((line, idx) => {
+        const match = line.match(/^(\d+)[\s.、\t-]+(.+)$/);
+        let parsedNo = idx + 1;
+        let cleanName = line;
+        if (match) {
+          parsedNo = parseInt(match[1], 10);
+          cleanName = match[2].trim();
+        }
+        const existingId = oldMap.get(cleanName);
+        return {
+          id: existingId || ('s_' + Date.now() + '_' + idx),
+          no: parsedNo,
+          name: cleanName
+        };
+      });
+
+      appData.className = newClassName;
+      appData.students = newStudents;
+
+      saveData();
+      closeModal('settingsModal');
+      renderRecordGrid();
+      if (currentTab === 'pending') renderPendingList();
+      if (currentTab === 'stats') renderStats();
+      showToast('班級設定與名單已更新！');
+    }
+
+    function clearAllCustomTasks() {
+      if (appData.customTasks.length === 0) {
+        showToast('目前沒有自建的功課項目');
+        return;
+      }
+      appData.customTasks = [];
+      selectedTaskName = null;
+      saveData();
+      document.getElementById('savedTaskCountLabel').textContent = '目前 0 項';
+      renderCustomTaskTags();
+      renderRecordGrid();
+      showToast('已清空所有自建功課項目');
+    }
+
+    function exportDataJSON() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `初一Ｂ語文功作業情況_備份_${getTodayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已匯出 JSON 備份檔');
+    }
+
+    function exportDataCSV() {
+      const rows = [['日期', '類型', '功課項目', '座號', '學生姓名', '目前狀態']];
+      const sorted = [...appData.records].sort((a, b) => b.date.localeCompare(a.date));
+      sorted.forEach(r => {
+        const st = appData.students.find(s => s.id === r.studentId) || { no: '', name: '已移除' };
+        const isRedo = r.type === 'redo';
+        const statusText = r.status === 'missing'
+          ? (isRedo ? '待重交' : '尚未補交')
+          : (isRedo ? '已重交' : '已補交');
+        rows.push([
+          r.date,
+          isRedo ? '需重做' : '欠交',
+          r.taskName || DEFAULT_TASK_FALLBACK,
+          st.no,
+          st.name,
+          statusText
+        ]);
+      });
+
+      const csvContent = '\uFEFF' + rows.map(e => e.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `初一Ｂ語文功作業情況_統計_${getTodayStr()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已匯出 CSV 表格');
+    }
+
+    function importDataJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!Array.isArray(imported.students) || !Array.isArray(imported.records)) {
+            throw new Error('格式不符');
+          }
+          appData = {
+            className: imported.className || '初一Ｂ',
+            customTasks: Array.isArray(imported.customTasks) ? imported.customTasks : [],
+            students: imported.students,
+            records: imported.records.map(normalizeRecord)
+          };
+          selectedTaskName = null;
+          saveData();
+          closeModal('settingsModal');
+          renderCustomTaskTags();
+          renderRecordGrid();
+          showToast('資料還原成功！');
+        } catch (err) {
+          showToast('備份檔案格式錯誤，無法還原');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // ==================== 9. 通用工具函式 ====================
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function copyToClipboard(text, successMsg) {
+      const helper = document.getElementById('clipboardHelper');
+      helper.value = text;
+      helper.select();
+      helper.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('複製失敗，請手動選取');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ==================== 10. 啟動初始化 ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateDateUI();
+      renderCustomTaskTags();
+      renderRecordGrid();
+    });
+  </script>
+</body>
+</html>
